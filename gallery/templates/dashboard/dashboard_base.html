@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FrameVault Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="fixed top-0 left-0 h-screen w-72 overflow-y-auto bg-white/60 backdrop-blur-2xl border-r border-white/40">
+
+        <div class="absolute top-0 left-0 w-72 h-72 bg-blue-400/50 blur-3xl rounded-full"></div>
+        <div class="absolute bottom-0 right-0 w-60 h-60 bg-cyan-400/40 blur-3xl rounded-full"></div>
+
+        <div class="p-8 relative z-10">
+            <h1 class="text-3xl font-extrabold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                FrameVault
+            </h1>
+
+            <p class="text-slate-500 text-sm mt-2">
+                Visual Management Hub
+            </p>
+        </div>
+
+        <nav class="px-5 relative z-10">
+
+            {% with nav_class="flex items-center gap-3 px-5 py-3 mb-2 rounded-2xl transition duration-300 hover:translate-x-2" %}
+
+            <a href="{% url 'dashboard' %}"
+               class="{{ nav_class }} {% if request.path == '/dashboard/' %}bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-300/50{% else %}text-slate-700 hover:bg-white/50{% endif %}">
+                🏠 <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'photo_list' %}"
+               class="{{ nav_class }} {% if '/dashboard/photos' in request.path %}bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-300/50{% else %}text-slate-700 hover:bg-white/50{% endif %}">
+                📸 <span>Photos</span>
+            </a>
+
+            <a href="{% url 'category_list' %}"
+               class="{{ nav_class }} {% if '/dashboard/categories' in request.path %}bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-300/50{% else %}text-slate-700 hover:bg-white/50{% endif %}">
+                🏷️ <span>Categories</span>
+            </a>
+
+            <a href="{% url 'collection_list' %}"
+               class="{{ nav_class }} {% if '/dashboard/collections' in request.path %}bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-300/50{% else %}text-slate-700 hover:bg-white/50{% endif %}">
+                📚 <span>Collections</span>
+            </a>
+
+            {% endwith %}
+
+            <div class="mt-10">
+                <a href="{% url 'logout' %}"
+                   class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-red-50 text-red-500 border border-red-100 hover:bg-red-500 hover:text-white transition duration-300">
+                    🚪 <span>Logout</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="flex-1 p-10 ml-72">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% for message in messages %}
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: '{{ message }}',
+        showConfirmButton: false,
+        timer: 2500,
+        timerProgressBar: true
+    });
+    {% endfor %}
+});
+</script>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    document.querySelectorAll('.delete-btn').forEach(button => {
+
+        button.addEventListener('click', function(e) {
+
+            e.preventDefault();
+
+            Swal.fire({
+                title: 'Hapus Item?',
+                text: 'Data yang dihapus tidak bisa dikembalikan.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#3b82f6',
+                confirmButtonText: 'Delete',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = this.href;
+                }
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto py-12 px-6">
+    <div class="bg-white/70 backdrop-blur rounded-3xl p-8 shadow-xl">
+
+        <a href="{% url 'category_list' %}" class="text-blue-600 hover:underline text-sm">
+            ← Back to Categories
+        </a>
+
+        <h1 class="text-4xl font-bold text-blue-700 mt-4 mb-8">
+            {{ title }}
+        </h1>
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+
+            <div>
+                <label class="block mb-2 font-medium text-blue-700">Category Name</label>
+                {{ form.name }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium text-blue-700">Slug</label>
+                {{ form.slug }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium text-blue-700">Description</label>
+                {{ form.description }}
+            </div>
+
+            <button
+                type="submit"
+                class="bg-blue-600 text-white px-8 py-3 rounded-xl transition duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-300/40">
+                Save Category
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

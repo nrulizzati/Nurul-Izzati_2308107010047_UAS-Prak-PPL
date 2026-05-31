@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="relative text-center py-20">
+
+    <div class="inline-block mb-6 px-4 py-2 bg-white/60 backdrop-blur border border-blue-100 rounded-full text-blue-600 text-sm">
+        ✨ Discover Cinematic Photography Worlds
+    </div>
+
+    <h1 class="text-6xl font-extrabold text-blue-600 leading-tight">
+        FrameVault
+    </h1>
+
+    <p class="mt-6 text-gray-600 text-lg max-w-2xl mx-auto">
+        A modern visual discovery platform where photography becomes storytelling, inspiration, and experience.
+    </p>
+
+    <div class="mt-10 flex justify-center gap-4">
+
+        <a href="/gallery/" class="bg-blue-600 text-white px-8 py-3 rounded-full shadow-lg hover:bg-blue-700 transition">
+            Explore Gallery
+        </a>
+
+        <a href="#spotlight" class="bg-white/70 backdrop-blur border border-blue-100 px-8 py-3 rounded-full hover:bg-white transition">
+            Explore Highlights
+        </a>
+
+    </div>
+
+</section>
+
+<section class="mb-24">
+
+    <div class="overflow-x-auto scrollbar-hide">
+
+        <div class="flex gap-6 w-max pb-4">
+
+            {% for photo in photos %}
+
+            <div class="group w-[240px] bg-white/60 backdrop-blur rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition">
+                <img src="{{ photo.image.url }}" class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="stats-section" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+
+    <div class="bg-white/60 backdrop-blur rounded-2xl p-6 text-center shadow-md">
+        <h2 class="counter text-4xl font-bold text-blue-600" data-target="18">0</h2>
+        <p class="text-gray-500">Curated Photos</p>
+    </div>
+
+    <div class="bg-white/60 backdrop-blur rounded-2xl p-6 text-center shadow-md">
+        <h2 class="counter text-4xl font-bold text-blue-600" data-target="6">0</h2>
+        <p class="text-gray-500">Photography Categories</p>
+    </div>
+
+    <div class="bg-white/60 backdrop-blur rounded-2xl p-6 text-center shadow-md">
+        <h2 class="counter text-4xl font-bold text-blue-600" data-target="100">0</h2>
+        <p class="text-gray-500">Creative Stories</p>
+    </div>
+
+</section>
+
+<!-- WHY FRAMEVAULT -->
+<section class="mb-24">
+
+    <div class="text-center mb-12">
+        <span class="text-blue-600 font-semibold uppercase tracking-widest text-sm">Why Choose Us</span>
+
+        <h2 class="text-4xl font-bold text-blue-700 mt-3">
+            More Than Just a Gallery
+        </h2>
+
+        <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+            FrameVault is designed to transform photography into visual storytelling,
+            helping visitors discover inspiration through carefully curated collections.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-white/60 backdrop-blur rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+            <div class="text-5xl mb-4">📸</div>
+            <h3 class="text-xl font-bold text-blue-700 mb-3">Curated Photography</h3>
+            <p class="text-gray-500">
+                Every photo is selected to create a meaningful visual experience,
+                not just a collection of random images.
+            </p>
+        </div>
+
+        <div class="bg-white/60 backdrop-blur rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+            <div class="text-5xl mb-4">🌎</div>
+            <h3 class="text-xl font-bold text-blue-700 mb-3">Diverse Categories</h3>
+            <p class="text-gray-500">
+                Explore landscapes, travel adventures, portraits,
+                architecture, and street photography from around the world.
+            </p>
+        </div>
+
+        <div class="bg-white/60 backdrop-blur rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500">
+            <div class="text-5xl mb-4">✨</div>
+            <h3 class="text-xl font-bold text-blue-700 mb-3">Visual Storytelling</h3>
+            <p class="text-gray-500">
+                Discover stories hidden behind every frame,
+                turning photography into immersive experiences.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED SPOTLIGHT -->
+<section class="mb-24">
+
+    <div class="text-center mb-10">
+        <span class="uppercase tracking-[0.3em] text-blue-500 text-sm font-semibold">
+            Curated Collection
+        </span>
+
+        <h2 id="spotlight" class="text-6xl font-extrabold text-blue-700 mt-4 scroll-mt-28">
+            Featured Spotlight
+        </h2>
+
+        <p class="text-gray-500 max-w-2xl mx-auto mt-4">
+            A handpicked selection of photographs showcasing the most captivating stories from FrameVault.
+        </p>
+    </div>
+
+    {% if featured|length >= 3 %}
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 max-w-7xl mx-auto">
+
+        <div class="md:col-span-7 relative rounded-2xl overflow-hidden shadow-xl group">
+            <img src="{{ featured.0.image.url }}"
+                 class="h-[520px] w-full object-cover group-hover:scale-105 transition duration-700">
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+            <div class="absolute bottom-0 p-6 text-white">
+                <h3 class="text-2xl font-bold">{{ featured.0.title }}</h3>
+                <p class="text-sm text-white/80">{{ featured.0.category.name }}</p>
+            </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-6">
+
+            {% for photo in featured|slice:"1:3" %}
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group">
+
+                <img src="{{ photo.image.url }}"
+                     class="h-[250px] w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+                <div class="absolute bottom-0 p-4 text-white">
+                    <h3 class="text-lg font-semibold">{{ photo.title }}</h3>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p class="text-center text-gray-500">
+        Not enough featured photos.
+    </p>
+
+    {% endif %}
+
+</section>
+
+<!-- STORYTELLING PREMIUM -->
+<section class="mb-28">
+
+    <div class="text-center mb-14">
+
+        <span class="text-blue-600 font-semibold uppercase tracking-[0.3em] text-sm">
+            Visual Storytelling
+        </span>
+
+        <h2 class="text-5xl font-bold text-blue-700 mt-4">
+            More Than Just Photography
+        </h2>
+
+        <p class="text-gray-500 max-w-3xl mx-auto mt-5 text-lg">
+            Every photograph captures more than a moment. It preserves emotion,
+            atmosphere, and stories waiting to be discovered.
+        </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+
+        <div class="md:col-span-6 relative h-[420px] rounded-3xl overflow-hidden border border-white/50 group">
+
+            <img src="{{ featured.0.image.url }}"
+                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+
+            <div class="absolute bottom-0 p-8 text-white">
+
+                <span class="text-blue-200 text-sm uppercase tracking-wider">
+                    Featured Story
+                </span>
+
+                <h3 class="text-3xl font-bold mt-2 mb-3">
+                    Capture Emotion
+                </h3>
+
+                <p class="text-white/90">
+                    Great photography isn't about what we see, but what we feel when we see it.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="md:col-span-6 flex flex-col gap-4 h-[420px]">
+
+            <div class="flex-1 bg-white/70 backdrop-blur rounded-3xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+
+                <div class="text-2xl mb-2">✨</div>
+
+                <h3 class="text-xl font-bold text-blue-700 mb-2">
+                    Curated Vision
+                </h3>
+
+                <p class="text-sm text-gray-600">
+                    Carefully selected images that transform ordinary moments into immersive visual experiences.
+                </p>
+
+            </div>
+
+            <div class="flex-1 bg-white/70 backdrop-blur rounded-3xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+
+                <div class="text-2xl mb-2">🌍</div>
+
+                <h3 class="text-xl font-bold text-blue-700 mb-2">
+                    Explore The World
+                </h3>
+
+                <p class="text-sm text-gray-600">
+                    Discover landscapes, architecture, portraits, and stories from every corner of the globe.
+                </p>
+
+            </div>
+
+            <div class="flex-1 bg-gradient-to-r from-blue-500 via-blue-400 to-sky-400 text-white rounded-3xl p-5 shadow-lg">
+
+                <h3 class="text-xl font-bold mb-2">
+                    Infinite Inspiration
+                </h3>
+
+                <p class="text-sm text-blue-100">
+                    A visual space where creativity grows, ideas emerge, and stories come to life.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="relative rounded-3xl p-14 text-center text-white overflow-hidden shadow-xl">
+
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-500 via-blue-400 to-blue-300"></div>
+
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-white/20 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-blue-100/30 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10">
+
+        <h2 class="text-4xl font-bold mb-4 tracking-tight">
+            Start Exploring Visual Worlds
+        </h2>
+
+        <p class="text-blue-50 mb-8 max-w-xl mx-auto">
+            Discover photography like never before — calm, cinematic, and beautifully curated.
+        </p>
+
+        <a href="/gallery/"
+           class="inline-block bg-white text-blue-600 px-10 py-3 rounded-full font-semibold shadow-md hover:shadow-lg hover:scale-105 transition duration-300">
+
+            Enter Gallery
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+    <div class="bg-white rounded-3xl p-8 shadow">
+
+        <a href="{% url 'collection_list' %}"
+           class="text-blue-600 hover:underline text-sm">
+            ← Back to Collections
+        </a>
+
+        <h1 class="text-4xl font-bold text-blue-700 mt-4 mb-8">
+            {{ title }}
+        </h1>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            <div>
+                <label class="block mb-2 font-medium text-blue-700">
+                    Collection Name
+                </label>
+                {{ form.name }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium text-blue-700">
+                    Cover Image
+                </label>
+                {{ form.cover_image }}
+            </div>
+
+            {% if form.instance.cover_image %}
+            <img src="{{ form.instance.cover_image.url }}"
+                 class="h-48 rounded-2xl object-cover">
+            {% endif %}
+
+            <div>
+                <label class="block mb-2 font-medium text-blue-700">
+                    Description
+                </label>
+                {{ form.description }}
+            </div>
+
+            <button
+                type="submit"
+                class="bg-blue-600 text-white px-8 py-3 rounded-xl transition duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-300/40">
+                Save Collection
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

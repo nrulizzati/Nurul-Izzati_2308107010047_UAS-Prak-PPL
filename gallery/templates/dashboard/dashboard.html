@@ -1,0 +1,172 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block content %}
+
+<div class="mb-10">
+    <h2 class="text-4xl font-bold text-slate-800">Dashboard Overview</h2>
+    <p class="text-slate-500 mt-2">Welcome back to FrameVault Admin.</p>
+</div>
+
+<!-- STATS -->
+<div class="grid md:grid-cols-4 gap-6 mb-10">
+
+    <a href="{% url 'photo_list' %}"
+       class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+        <p class="text-slate-500">Total Photos</p>
+        <h3 class="text-5xl font-bold text-blue-600 mt-3">{{ total_photos }}</h3>
+    </a>
+
+    <a href="{% url 'category_list' %}"
+       class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+        <p class="text-slate-500">Categories</p>
+        <h3 class="text-5xl font-bold text-blue-600 mt-3">{{ total_categories }}</h3>
+    </a>
+
+    <a href="{% url 'collection_list' %}"
+       class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+        <p class="text-slate-500">Collections</p>
+        <h3 class="text-5xl font-bold text-blue-600 mt-3">{{ total_collections }}</h3>
+    </a>
+
+    <a href="{% url 'photo_list' %}?featured=true"
+       class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+        <p class="text-slate-500">Featured Photos</p>
+        <h3 class="text-5xl font-bold text-blue-600 mt-3">{{ featured_photos }}</h3>
+    </a>
+
+</div>
+
+<div class="grid md:grid-cols-2 gap-8 mb-10">
+
+    <!-- RECENT PHOTOS -->
+    <div class="bg-white rounded-3xl p-8 shadow-sm">
+
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold text-blue-700">Recent Photos</h3>
+
+            <a href="{% url 'photo_list' %}"
+               class="text-blue-600 text-sm hover:underline">
+                View All
+            </a>
+        </div>
+
+        <div class="space-y-4">
+
+            {% for photo in recent_photos %}
+
+            <div class="flex items-center gap-4">
+
+                <img src="{{ photo.image.url }}"
+                     class="w-16 h-16 rounded-xl object-cover">
+
+                <div>
+                    <p class="font-semibold text-slate-700">{{ photo.title }}</p>
+                    <p class="text-sm text-slate-500">{{ photo.category }}</p>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- FEATURED PHOTOS -->
+    <div class="bg-white rounded-3xl p-8 shadow-sm">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h3 class="text-2xl font-bold text-blue-700">Featured Photos</h3>
+
+            <a href="{% url 'photo_list' %}?featured=true"
+               class="text-blue-600 text-sm hover:underline">
+                View All
+            </a>
+
+        </div>
+
+        <div class="space-y-4">
+
+            {% for photo in featured_preview %}
+
+            <div class="flex items-center gap-4">
+
+                <img src="{{ photo.image.url }}"
+                     class="w-16 h-16 rounded-xl object-cover">
+
+                <div>
+                    <p class="font-semibold text-slate-700">{{ photo.title }}</p>
+                    <p class="text-sm text-slate-500">Featured</p>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="bg-white rounded-3xl p-8 shadow-sm mb-10">
+
+    <h3 class="text-2xl font-bold text-blue-700 mb-6">
+        Quick Actions
+    </h3>
+
+    {% with quick_btn="bg-white/70 backdrop-blur border border-blue-100 text-slate-700 px-6 py-3 rounded-2xl shadow-sm transition duration-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-400 hover:text-white hover:shadow-[0_0_35px_rgba(34,211,238,0.45)]" %}
+
+    <div class="flex flex-wrap gap-4">
+
+        <a href="{% url 'photo_create' %}" class="{{ quick_btn }}">
+            📸 Add Photo
+        </a>
+
+        <a href="{% url 'category_add' %}" class="{{ quick_btn }}">
+            🏷️ Add Category
+        </a>
+
+        <a href="{% url 'collection_add' %}" class="{{ quick_btn }}">
+            📚 Add Collection
+        </a>
+
+    </div>
+
+    {% endwith %}
+
+</div>
+
+<!-- RECENT ACTIVITIES -->
+<div class="bg-white rounded-3xl p-8 shadow-sm">
+
+    <h3 class="text-2xl font-bold text-blue-700 mb-6">
+        Recent Activities
+    </h3>
+
+    <div class="space-y-3">
+
+        {% for photo in recent_activities %}
+
+        <div class="flex justify-between border-b pb-3">
+
+            <span>
+                Added photo:
+                <strong>{{ photo.title }}</strong>
+            </span>
+
+            <span class="text-sm text-slate-500">
+                {{ photo.created_at|date:"d M Y" }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

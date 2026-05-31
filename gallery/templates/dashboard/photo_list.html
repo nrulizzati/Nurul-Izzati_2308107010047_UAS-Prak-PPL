@@ -1,0 +1,176 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+
+    <div>
+        <h1 class="text-4xl font-bold text-blue-700">
+            {% if featured_mode %}Featured Photos{% else %}Manage Photos{% endif %}
+        </h1>
+
+        {% if featured_mode %}
+        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">
+            ⭐ Featured Only
+        </span>
+        {% endif %}
+
+        <p class="text-gray-500">Manage all gallery photos</p>
+    </div>
+
+    <a href="{% url 'photo_create' %}"
+       class="bg-white text-blue-600 border border-blue-200 px-5 py-3 rounded-xl shadow-sm hover:bg-blue-500 hover:text-white hover:shadow-lg hover:shadow-blue-200 transition duration-300">
+        Add Photo
+    </a>
+
+</div>
+
+<div class="mb-8">
+
+    <form method="GET" class="relative max-w-md">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 z-20 text-xl">🔍</span>
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search|default:'' }}"
+            placeholder="Search photos, collections..."
+            class="relative z-10 w-full pl-14 pr-4 py-3 bg-white/70 backdrop-blur-xl border border-blue-100 rounded-2xl shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-200 transition">
+    </form>
+
+</div>
+
+<div class="bg-white rounded-3xl shadow overflow-hidden">
+
+    <table class="w-full">
+
+        <thead class="bg-blue-50">
+            <tr>
+                <th class="p-4 text-left">Photo</th>
+                <th class="p-4 text-left">Category</th>
+                <th class="p-4 text-left">Featured</th>
+                <th class="p-4 text-left">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for photo in photos %}
+
+            <tr class="border-t hover:bg-blue-50 transition">
+
+                <td class="p-4">
+
+                    <div class="flex items-center gap-4">
+                        <img src="{{ photo.image.url }}" class="w-20 h-20 object-cover rounded-xl">
+
+                        <div>
+                            <p class="font-semibold text-blue-700">{{ photo.title }}</p>
+                            <p class="text-sm text-gray-500">{{ photo.collection }}</p>
+                        </div>
+                    </div>
+
+                </td>
+
+                <td class="p-4">{{ photo.category }}</td>
+
+                <td class="p-4">
+                    {% if photo.is_featured %}
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Featured</span>
+                    {% else %}
+                    <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">No</span>
+                    {% endif %}
+                </td>
+
+                <td class="p-4">
+
+                    <div class="flex gap-2">
+                        <a href="{% url 'photo_update' photo.id %}"
+                           class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'photo_delete' photo.id %}"
+                           class="delete-btn bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                            Delete
+                        </a>
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4" class="text-center py-10 text-gray-500">
+                    No photos found
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <div class="flex justify-center items-center gap-2 py-6 border-t bg-gradient-to-b from-white to-slate-50">
+
+        {% with current=photos.number total=photos.paginator.num_pages %}
+
+        {% if photos.has_previous %}
+        <a href="?page={{ photos.previous_page_number }}&search={{ search|default:'' }}"
+           class="px-3 py-2 bg-white rounded-xl shadow hover:bg-slate-100 transition">
+            ‹
+        </a>
+        {% endif %}
+
+        {% if current > 2 %}
+        <a href="?page=1&search={{ search|default:'' }}"
+           class="px-4 py-2 bg-white rounded-xl shadow hover:bg-slate-100">
+            1
+        </a>
+        {% endif %}
+
+        {% if current > 3 %}
+        <span class="px-3 py-2 text-slate-500">...</span>
+        {% endif %}
+
+        {% for num in photos.paginator.page_range %}
+            {% if num >= current|add:"-1" and num <= current|add:"1" %}
+                {% if num == current %}
+                <span class="px-4 py-2 rounded-xl bg-blue-500 text-white shadow">{{ num }}</span>
+                {% else %}
+                <a href="?page={{ num }}&search={{ search|default:'' }}"
+                   class="px-4 py-2 bg-white rounded-xl shadow hover:bg-slate-100">
+                    {{ num }}
+                </a>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        {% if current < total|add:"-2" %}
+        <span class="px-3 py-2 text-slate-500">...</span>
+        {% endif %}
+
+        {% if current < total|add:"-1" %}
+        <a href="?page={{ total }}&search={{ search|default:'' }}"
+           class="px-4 py-2 bg-white rounded-xl shadow hover:bg-slate-100">
+            {{ total }}
+        </a>
+        {% endif %}
+
+        {% if photos.has_next %}
+        <a href="?page={{ photos.next_page_number }}&search={{ search|default:'' }}"
+           class="px-3 py-2 bg-white rounded-xl shadow hover:bg-slate-100 transition">
+            ›
+        </a>
+        {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+</div>
+
+{% endblock %}

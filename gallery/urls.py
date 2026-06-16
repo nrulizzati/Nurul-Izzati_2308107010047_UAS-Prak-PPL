@@ -1,5 +1,12 @@
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
 from . import views
+
+router = DefaultRouter()
+
+router.register(r'categories', views.CategoryViewSet)
+router.register(r'collections', views.CollectionViewSet)
+router.register(r'photos', views.PhotoViewSet)
 
 urlpatterns = [
 
@@ -32,4 +39,7 @@ urlpatterns = [
     path('dashboard/collections/add/', views.collection_add, name='collection_add'),
     path('dashboard/collections/edit/<int:id>/', views.collection_edit, name='collection_edit'),
     path('dashboard/collections/delete/<int:id>/', views.collection_delete, name='collection_delete'),
+
+    # API
+    path('api/', include(router.urls)),
 ]

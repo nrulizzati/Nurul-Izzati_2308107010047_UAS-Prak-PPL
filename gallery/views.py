@@ -7,6 +7,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import CategoryForm, CollectionForm, PhotoForm
 from .models import Category, Collection, Photo
 
+from rest_framework import viewsets
+from .serializers import (PhotoSerializer, CategorySerializer, CollectionSerializer)
 
 def home(request):
     photos = Photo.objects.select_related('category').all()
@@ -233,3 +235,18 @@ def collection_delete(request, id):
     get_object_or_404(Collection, id=id).delete()
     messages.success(request, 'Collection berhasil dihapus!')
     return redirect('collection_list')
+
+
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+class CollectionViewSet(viewsets.ModelViewSet):
+    queryset = Collection.objects.all()
+    serializer_class = CollectionSerializer
+
+
+class PhotoViewSet(viewsets.ModelViewSet):
+    queryset = Photo.objects.all()
+    serializer_class = PhotoSerializer
